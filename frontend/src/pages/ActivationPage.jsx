@@ -42,7 +42,7 @@ function ActivationPage() {
 
         setSubscriber(result.subscriber)
         setLoading(false)
-      } catch (error) {
+      } catch {
         setErrorMessage("Nu s-a putut valida tokenul.")
         setLoading(false)
       }
@@ -65,15 +65,15 @@ function ActivationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+    <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900">
       <div className="max-w-3xl mx-auto px-6 py-24">
-        <div className="bg-white/10 backdrop-blur-lg rounded-xl p-10 border border-white/10 text-center">
+        <div className="bg-white rounded-2xl p-10 border border-slate-200 shadow-sm text-center">
           {loading && (
             <>
-              <h1 className="text-3xl font-bold mb-4">
+              <h1 className="text-3xl font-bold mb-4 tracking-tight">
                 Verificăm activarea...
               </h1>
-              <p className="text-gray-300">
+              <p className="text-slate-600">
                 Te rugăm să aștepți câteva secunde.
               </p>
             </>
@@ -81,21 +81,21 @@ function ActivationPage() {
 
           {!loading && errorMessage && (
             <>
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-red-500/20 flex items-center justify-center border border-red-400/30">
+              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-rose-50 flex items-center justify-center border border-rose-200">
                 <span className="text-3xl">!</span>
               </div>
 
-              <h1 className="text-3xl font-bold mb-4">
+              <h1 className="text-3xl font-bold mb-4 tracking-tight">
                 Activare eșuată
               </h1>
 
-              <p className="text-red-300 mb-8">
+              <p className="text-rose-700 mb-8">
                 {errorMessage}
               </p>
 
               <Link
                 to="/"
-                className="inline-block bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg font-semibold"
+                className="inline-block bg-indigo-600 hover:bg-indigo-700 transition-colors px-6 py-3 rounded-xl font-semibold text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               >
                 Înapoi la pagina principală
               </Link>
@@ -104,30 +104,30 @@ function ActivationPage() {
 
           {!loading && subscriber && (
             <>
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-green-500/20 flex items-center justify-center border border-green-400/30">
+              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-emerald-50 flex items-center justify-center border border-emerald-200">
                 <span className="text-3xl">✓</span>
               </div>
 
-              <h1 className="text-3xl font-bold mb-4">
+              <h1 className="text-3xl font-bold mb-4 tracking-tight">
                 Activare validă
               </h1>
 
-              <p className="text-gray-300 mb-4">
+              <p className="text-slate-600 mb-4">
                 Contul asociat cu emailul de mai jos a fost validat cu succes:
               </p>
 
-              <p className="text-blue-300 font-semibold mb-6">
+              <p className="text-indigo-700 font-semibold mb-6">
                 {subscriber.email}
               </p>
 
-              <p className="text-gray-400 mb-6">
+              <p className="text-slate-600 mb-6">
                 După conectare vei primi linkul privat direct în Telegram.
               </p>
 
               <button
                 onClick={handleTelegramConnect}
                 disabled={connectingTelegram}
-                className="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg font-semibold inline-block disabled:opacity-50"
+                className="bg-indigo-600 hover:bg-indigo-700 transition-colors px-6 py-3 rounded-xl font-semibold text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 inline-block disabled:opacity-50"
               >
                 {connectingTelegram
                   ? "Deschidem Telegram..."
@@ -136,7 +136,7 @@ function ActivationPage() {
 
               <Link
                 to="/"
-                className="block mt-4 text-sm text-gray-400 hover:text-white"
+                className="block mt-4 text-sm text-slate-500 hover:text-slate-900 transition-colors"
               >
                 Înapoi la pagina principală
               </Link>

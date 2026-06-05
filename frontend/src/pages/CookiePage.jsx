@@ -1,7 +1,7 @@
 function CookiePage() {
   return (
-    <div className="space-y-6 text-white leading-7">
-      <h1 className="text-3xl font-bold">Politica de cookie-uri</h1>
+    <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm space-y-6 text-slate-700 leading-7">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Politica de cookie-uri</h1>
 
       <p>
         Acest site folosește cookie-uri strict necesare pentru funcționare.

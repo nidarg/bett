@@ -13,20 +13,20 @@ function Navbar() {
   const isActive = (path) => location.pathname === path
 
   return (
-    <header className="flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
-      <Link to="/" className="text-2xl font-bold">
+    <header className="flex flex-col md:flex-row items-center justify-between gap-6 mb-10 md:mb-14 pb-6 border-b border-slate-200/70">
+      <Link to="/" className="text-2xl font-bold tracking-tight text-slate-900">
         BetSmartBetLive
       </Link>
 
-      <nav className="flex flex-wrap items-center justify-center gap-4 text-sm md:text-base">
+      <nav className="flex flex-wrap items-center justify-center gap-2 text-sm md:text-base">
         {navItems.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className={`transition ${
+            className={`rounded-lg px-3 py-2 transition-colors ${
               isActive(item.to)
-                ? "text-white font-semibold"
-                : "text-gray-300 hover:text-white"
+                ? "bg-slate-100 text-slate-900 font-semibold"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
             }`}
           >
             {item.label}

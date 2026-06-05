@@ -59,31 +59,33 @@ function ProfitChart({ bets }) {
   const data = buildChartData(bets)
   const finalProfit = data[data.length - 1]?.profit || 0
 
-const color = finalProfit >= 0 ? "#22c55e" : "#ef4444"
+  const color = finalProfit >= 0 ? "#059669" : "#e11d48"
 
   if (!data.length) return null
 
   return (
-    <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10">
-      <h3 className="text-xl font-semibold mb-4">
+    <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+      <h3 className="text-xl font-semibold mb-4 text-slate-900">
         Evoluția profitului
       </h3>
 
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#444" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
 
           <XAxis
             dataKey="date"
-            stroke="#ccc"
+            stroke="#64748b"
           />
 
-          <YAxis stroke="#ccc" />
+          <YAxis stroke="#64748b" />
 
           <Tooltip
             contentStyle={{
-              backgroundColor: "#1f2937",
-              border: "1px solid #374151"
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "12px",
+              boxShadow: "0 10px 30px rgba(15, 23, 42, 0.08)"
             }}
           />
 

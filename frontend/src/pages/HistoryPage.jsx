@@ -43,25 +43,25 @@ function HistoryPage() {
   }, [period, API_URL])
 
   const getProfitColor = (value) => {
-    if (value > 0) return "text-green-400"
-    if (value < 0) return "text-red-400"
-    return "text-gray-300"
+    if (value > 0) return "text-emerald-700"
+    if (value < 0) return "text-rose-700"
+    return "text-slate-600"
   }
 
   const getResultBadgeClasses = (result) => {
     if (result === "castigat") {
-      return "bg-green-500/20 text-green-400 border border-green-400/20"
+      return "bg-emerald-50 text-emerald-700 border border-emerald-200"
     }
 
     if (result === "pierdut") {
-      return "bg-red-500/20 text-red-400 border border-red-400/20"
+      return "bg-rose-50 text-rose-700 border border-rose-200"
     }
 
     if (result === "in_asteptare") {
-      return "bg-yellow-500/20 text-yellow-300 border border-yellow-400/20"
+      return "bg-amber-50 text-amber-800 border border-amber-200"
     }
 
-    return "bg-gray-500/20 text-gray-300 border border-gray-400/20"
+    return "bg-slate-100 text-slate-700 border border-slate-200"
   }
 
   const formatCurrency = (value) => {
@@ -98,187 +98,182 @@ function HistoryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Istoric Pariuri
-          </h1>
+    <div>
+      <div className="text-center mb-10">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+          Istoric Pariuri
+        </h1>
 
-          <p className="text-gray-300 max-w-2xl mx-auto">
-            Vezi performanța pariurilor pe intervale zilnice, săptămânale și lunare,
-            împreună cu profitul și randamentul calculat automat.
-          </p>
+        <p className="text-slate-600 max-w-2xl mx-auto">
+          Vezi performanța pariurilor pe intervale zilnice, săptămânale și lunare,
+          împreună cu profitul și randamentul calculat automat.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-3 mb-10">
+        {["daily", "weekly", "monthly"].map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setPeriod(tab)}
+            className={`px-5 py-2.5 rounded-xl font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/20 ${
+              period === tab
+                ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm"
+                : "bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 shadow-sm"
+            }`}
+          >
+            {periodLabels[tab]}
+          </button>
+        ))}
+      </div>
+
+      {loading && (
+        <div className="bg-white rounded-2xl p-10 border border-slate-200 shadow-sm text-center">
+          <p className="text-slate-600 text-lg">Se încarcă istoricul...</p>
         </div>
+      )}
 
-        <div className="flex flex-wrap justify-center gap-4 mb-10">
-          {["daily", "weekly", "monthly"].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setPeriod(tab)}
-              className={`px-5 py-2.5 rounded-lg font-semibold transition ${
-                period === tab
-                  ? "bg-blue-600 hover:bg-blue-700"
-                  : "bg-white/10 hover:bg-white/20 border border-white/10"
-              }`}
-            >
-              {periodLabels[tab]}
-            </button>
-          ))}
+      {!loading && error && (
+        <div className="bg-rose-50 rounded-2xl p-10 border border-rose-200 shadow-sm text-center">
+          <p className="text-rose-700 text-lg">{error}</p>
         </div>
+      )}
 
-        {loading && (
-          <div className="bg-white/10 backdrop-blur-lg rounded-xl p-10 border border-white/10 text-center">
-            <p className="text-gray-300 text-lg">Se încarcă istoricul...</p>
-          </div>
-        )}
-
-        {!loading && error && (
-          <div className="bg-white/10 backdrop-blur-lg rounded-xl p-10 border border-red-400/20 text-center">
-            <p className="text-red-400 text-lg">{error}</p>
-          </div>
-        )}
-
-        {!loading && data && (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-              <div className="bg-white/10 backdrop-blur-lg p-6 rounded-xl border border-white/10 text-center">
-                <p className="text-gray-400 text-sm mb-2">Profit / Pierdere</p>
-                <p className={`text-3xl font-bold ${getProfitColor(data.summary.totalProfitLoss)}`}>
-                  {formatCurrency(data.summary.totalProfitLoss)}
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-lg p-6 rounded-xl border border-white/10 text-center">
-                <p className="text-gray-400 text-sm mb-2">ROI</p>
-                <p className={`text-3xl font-bold ${getProfitColor(data.summary.roiPercentage)}`}>
-                  {formatPercentage(data.summary.roiPercentage)}
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-lg p-6 rounded-xl border border-white/10 text-center">
-                <p className="text-gray-400 text-sm mb-2">Număr pariuri</p>
-                <p className="text-3xl font-bold">
-                  {data.summary.totalBets}
-                </p>
-              </div>
+      {!loading && data && (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+              <p className="text-slate-500 text-sm mb-2">Profit / Pierdere</p>
+              <p className={`text-3xl font-bold ${getProfitColor(data.summary.totalProfitLoss)}`}>
+                {formatCurrency(data.summary.totalProfitLoss)}
+              </p>
             </div>
 
-            
-
-            <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 mb-8">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                  <h2 className="text-xl font-semibold">
-                    Istoric {periodLabels[period].toLowerCase()}
-                  </h2>
-                  <p className="text-gray-400 text-sm mt-1">
-                    Interval: {formatDateLabel(data.dateRange?.start)} - {formatDateLabel(data.dateRange?.end)}
-                  </p>
-                </div>
-
-                <div className="text-sm text-gray-300">
-                  Miză totală:{" "}
-                  <span className="font-semibold text-white">
-                    {formatCurrency(data.summary.totalStake).replace("+", "")}
-                  </span>
-                </div>
-              </div>
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+              <p className="text-slate-500 text-sm mb-2">ROI</p>
+              <p className={`text-3xl font-bold ${getProfitColor(data.summary.roiPercentage)}`}>
+                {formatPercentage(data.summary.roiPercentage)}
+              </p>
             </div>
 
-            {period === "monthly" ? (
-              <div className="bg-white/10 backdrop-blur-lg rounded-xl p-8 border border-white/10 text-center">
-                <h3 className="text-2xl font-semibold mb-4">
-                  Rezumat lunar
-                </h3>
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+              <p className="text-slate-500 text-sm mb-2">Număr pariuri</p>
+              <p className="text-3xl font-bold text-slate-900">
+                {data.summary.totalBets}
+              </p>
+            </div>
+          </div>
 
-                <p className="text-gray-300 max-w-2xl mx-auto">
-                  Pentru istoricul lunar afișăm doar profitul sau pierderea totală,
-                  împreună cu randamentul procentual calculat automat pentru luna în curs.
+          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-8">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-semibold text-slate-900">
+                  Istoric {periodLabels[period].toLowerCase()}
+                </h2>
+                <p className="text-slate-500 text-sm mt-1">
+                  Interval: {formatDateLabel(data.dateRange?.start)} - {formatDateLabel(data.dateRange?.end)}
                 </p>
               </div>
-            ) : (
-              <div className="overflow-x-auto bg-white/10 backdrop-blur-lg rounded-xl border border-white/10">
-                <table className="w-full border-collapse min-w-[900px]">
-                  <thead>
-                    <tr className="bg-white/10 text-left text-sm text-gray-300">
-                      <th className="p-4 font-semibold">Meci</th>
-                      <th className="p-4 font-semibold">Pariu</th>
-                      <th className="p-4 font-semibold">Cotă</th>
-                      <th className="p-4 font-semibold">Miză</th>
-                      <th className="p-4 font-semibold">Data închiderii</th>
-                      <th className="p-4 font-semibold">Rezultat</th>
-                      <th className="p-4 font-semibold">Profit / Pierdere</th>
-                    </tr>
-                  </thead>
 
-                  <tbody>
-                    {data.bets?.length ? (
-                      data.bets.map((bet) => (
-                        <tr
-                          key={bet.id}
-                          className="border-t border-white/10 hover:bg-white/5 transition"
-                        >
-                          <td className="p-4 align-top">
-                            <p className="font-medium text-white">{bet.match}</p>
-                          </td>
+              <div className="text-sm text-slate-600">
+                Miză totală:{" "}
+                <span className="font-semibold text-slate-900">
+                  {formatCurrency(data.summary.totalStake).replace("+", "")}
+                </span>
+              </div>
+            </div>
+          </div>
 
-                          <td className="p-4 align-top">
-                            <p className="text-gray-200">{bet.betType}</p>
-                            {bet.betDetails && (
-                              <p className="text-xs text-gray-400 mt-1">
-                                {bet.betDetails}
-                              </p>
-                            )}
-                          </td>
+          {period === "monthly" ? (
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center">
+              <h3 className="text-2xl font-semibold mb-4 tracking-tight text-slate-900">
+                Rezumat lunar
+              </h3>
 
-                          <td className="p-4 align-top text-gray-200">
-                            {formatOdds(bet.odds)}
-                          </td>
+              <p className="text-slate-600 max-w-2xl mx-auto">
+                Pentru istoricul lunar afișăm doar profitul sau pierderea totală,
+                împreună cu randamentul procentual calculat automat pentru luna în curs.
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+              <table className="w-full border-collapse min-w-[900px]">
+                <thead>
+                  <tr className="bg-slate-50 text-left text-sm text-slate-600">
+                    <th className="p-4 font-semibold">Meci</th>
+                    <th className="p-4 font-semibold">Pariu</th>
+                    <th className="p-4 font-semibold">Cotă</th>
+                    <th className="p-4 font-semibold">Miză</th>
+                    <th className="p-4 font-semibold">Data închiderii</th>
+                    <th className="p-4 font-semibold">Rezultat</th>
+                    <th className="p-4 font-semibold">Profit / Pierdere</th>
+                  </tr>
+                </thead>
 
-                          <td className="p-4 align-top text-gray-200">
-                            {formatCurrency(bet.stake).replace("+", "")}
-                          </td>
+                <tbody>
+                  {data.bets?.length ? (
+                    data.bets.map((bet) => (
+                      <tr
+                        key={bet.id}
+                        className="border-t border-slate-200 hover:bg-slate-50 transition-colors"
+                      >
+                        <td className="p-4 align-top">
+                          <p className="font-medium text-slate-900">{bet.match}</p>
+                        </td>
 
-                          <td className="p-4 align-top text-gray-200">
-                            {formatDateLabel(bet.settledAt)}
-                          </td>
+                        <td className="p-4 align-top">
+                          <p className="text-slate-700">{bet.betType}</p>
+                          {bet.betDetails && (
+                            <p className="text-xs text-slate-500 mt-1">
+                              {bet.betDetails}
+                            </p>
+                          )}
+                        </td>
 
-                          <td className="p-4 align-top">
-                            <span
-                              className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${getResultBadgeClasses(
-                                bet.result
-                              )}`}
-                            >
-                              {bet.result.replace("_", " ")}
-                            </span>
-                          </td>
+                        <td className="p-4 align-top text-slate-700">
+                          {formatOdds(bet.odds)}
+                        </td>
 
-                          <td className={`p-4 align-top font-semibold ${getProfitColor(bet.profitLoss)}`}>
-                            {formatCurrency(bet.profitLoss)}
-                          </td>
-                        </tr>
-                      ))
-                    ) : (
-                      <tr>
-                        <td colSpan="7" className="p-8 text-center text-gray-400">
-                          Nu există pariuri în această perioadă.
+                        <td className="p-4 align-top text-slate-700">
+                          {formatCurrency(bet.stake).replace("+", "")}
+                        </td>
+
+                        <td className="p-4 align-top text-slate-700">
+                          {formatDateLabel(bet.settledAt)}
+                        </td>
+
+                        <td className="p-4 align-top">
+                          <span
+                            className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${getResultBadgeClasses(
+                              bet.result
+                            )}`}
+                          >
+                            {bet.result.replace("_", " ")}
+                          </span>
+                        </td>
+
+                        <td className={`p-4 align-top font-semibold ${getProfitColor(bet.profitLoss)}`}>
+                          {formatCurrency(bet.profitLoss)}
                         </td>
                       </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            )}
-             {period !== "monthly" && data.bets?.length > 0 && (
-              <div className="mt-8">
-                <ProfitChart bets={data.bets} />
-              </div>
-              
-            )}
-          </>
-        )}
-      </div>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="7" className="p-8 text-center text-slate-500">
+                        Nu există pariuri în această perioadă.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {period !== "monthly" && data.bets?.length > 0 && (
+            <div className="mt-8">
+              <ProfitChart bets={data.bets} />
+            </div>
+          )}
+        </>
+      )}
     </div>
   )
 }
